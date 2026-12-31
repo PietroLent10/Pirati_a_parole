@@ -17,8 +17,11 @@ Party game da 2 a 15 giocatori: la TV mostra il mare, i telefoni fanno da contro
 Parola **rossa**: spari alla nave scelta (parole lunghe = più danno).
 Parola **blu**: scudo per 4 secondi. Vince il round l'ultima nave a galla.
 
+Ogni 4 parole giuste arriva un **doblone**: cannonata doppia (2), scudo (1), riparazione del 25% (2).
+Toccando di nuovo il bersaglio scelto, il colpo torna casuale.
+
 ## Note
 
 - Serve internet: TV e telefoni si collegano tra loro con PeerJS (WebRTC), usando il suo server pubblico gratuito per trovarsi.
 - Le reti "ospiti" possono bloccare il collegamento tra dispositivi.
-- Le navi in `img/` sono originali, generate dal modello 3D in `tools/nave3d.js`.
+- Le navi in `img/` sono originali, generate dal modello 3D in `nave3d.js`.

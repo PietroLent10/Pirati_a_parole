@@ -66,7 +66,15 @@ function render() {
   $('me').textContent = s.name + (s.shield ? ' (scudo attivo)' : '');
   $('hp').textContent = 'Vita ' + s.hp;
   $('red').textContent = s.red.toUpperCase();
-  $('blueBox').hidden = !s.blue;
+  // il riquadro blu tiene sempre il suo posto, così il resto non salta
+  $('blueBox').style.visibility = s.blue ? 'visible' : 'hidden';
+  $('purse').textContent = `Dobloni: ${s.coins} (prossimo tra ${s.next} parole)`;
+  for (const b of $('powers').children) {
+    const id = b.dataset.power, armed = id === 'doppio' && s.double;
+    b.querySelector('small').textContent = armed ? 'pronto!' : s.powers[id] + (s.powers[id] > 1 ? ' dobloni' : ' doblone');
+    b.disabled = armed || s.coins < s.powers[id] || (id === 'ripara' && s.hp >= 100);
+    b.className = armed ? 'armed' : '';
+  }
   $('blue').textContent = (s.blue || '').toUpperCase();
   const key = JSON.stringify([s.enemies, s.target]);
   if ($('targets').dataset.key === key) return;
@@ -78,9 +86,17 @@ function render() {
     b.style.setProperty('--c', e.color);
     if (e.id === s.target) b.className = 'on';
     // pointerdown + preventDefault: la tastiera resta aperta
-    b.addEventListener('pointerdown', (ev) => { ev.preventDefault(); send({ t: 'target', id: e.id }); for (const x of $('targets').children) x.className = x === b ? 'on' : ''; });
+    b.addEventListener('pointerdown', (ev) => { ev.preventDefault();
+      const on = b.className !== 'on'; // secondo tocco: toglie la selezione
+      send({ t: 'target', id: on ? e.id : null });
+      for (const x of $('targets').children) x.className = on && x === b ? 'on' : ''; });
     return b;
   }));
+}
+
+// pointerdown + preventDefault: la tastiera resta aperta
+for (const b of $('powers').children) {
+  b.addEventListener('pointerdown', (ev) => { ev.preventDefault(); if (!b.disabled) send({ t: 'power', id: b.dataset.power }); });
 }
 
 function submit() {

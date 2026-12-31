@@ -1,4 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@700;900&display=swap");
+@font-face { font-family: "Luckiest Guy"; src: url("lib/font/luckiest.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Nunito; font-weight: 700; src: url("lib/font/nunito700.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Nunito; font-weight: 900; src: url("lib/font/nunito900.woff2") format("woff2"); font-display: swap; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
@@ -80,3 +82,63 @@ body.phone { font-size: 17px; }
 .pirate img { max-height: 16vh; }
 #players.many { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5em; }
 #players.many img { max-height: 10vh; }
+
+/* ---------- aspetto da gioco: legno, pergamena, pulsanti morbidi ---------- */
+.box { border: .3em solid #7a4318; border-radius: 1.3em; background: linear-gradient(#fff8e3, #f6dfa9);
+  box-shadow: 0 0 0 .18em #3d1f0a, inset 0 0 0 .14em #c98a3d, inset 0 0 2em rgba(150, 90, 30, .25), 0 .6em 1.2em rgba(5, 30, 60, .35); }
+button { border: .16em solid #3d1f0a; border-radius: 1em; background: linear-gradient(#fffdf4, #f2d99c);
+  box-shadow: 0 .28em 0 #8a5522, 0 .45em .7em rgba(0,0,0,.25); transition: transform .12s, box-shadow .12s; }
+button:active { transform: translateY(.22em); box-shadow: 0 .06em 0 #8a5522; }
+.big { background: linear-gradient(#ffb25c, #ff6a2b 55%, #ee4717); color: #fff; -webkit-text-stroke: .09em #5a1d05; paint-order: stroke fill;
+  box-shadow: inset 0 .12em 0 rgba(255,255,255,.55), 0 .2em 0 #9c2d08, 0 .4em .6em rgba(0,0,0,.3); }
+.big:focus { outline: .14em solid #ffe14d; animation: pulse 1.4s ease-in-out infinite; }
+.big[aria-disabled="true"] { background: linear-gradient(#d9d9d9, #a9a9a9); animation: none; }
+@keyframes pulse { 50% { transform: scale(1.07); } }
+h1 { -webkit-text-stroke: .16em #5a2a08; text-shadow: 0 .08em 0 #5a2a08, 0 .14em .2em rgba(0,0,0,.35); }
+
+#scene { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: none; }
+body.in3d #scene { display: block; }
+body.tv .screen { z-index: 1; }
+body.in3d #battle { background: none; }
+body.in3d #battle .waves, body.in3d .hull > *, body.in3d .ball { visibility: hidden; }
+body.in3d .hull { animation: none !important; transform: none !important; filter: none !important; }
+body.in3d .hull img { display: block; }
+body.in3d .ship.sunk { opacity: .6; }
+.tag { background: linear-gradient(#fff8e3, #f3d99d); border-width: .22em; box-shadow: 0 0 0 .1em #3d1f0a, 0 .25em .5em rgba(0,0,0,.3); }
+.hp { box-shadow: inset 0 .1em .2em rgba(0,0,0,.4); background: #6b5637; }
+.pirate { border-color: #5a2f10; background: linear-gradient(#bfe9ff, #5cc4ea 70%, #1c86b8); box-shadow: 0 .25em .5em rgba(0,0,0,.3); animation: enter .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes enter { from { transform: scale(.3); } }
+.qr { background: #fffdf4; }
+
+/* telefono */
+body.phone { min-height: 100%; background: linear-gradient(#2f97e8 0, #bfe9ff 190px, #22bcd8 190px, #0a4c80 100%) fixed; }
+.phone main { padding-bottom: 30px; }
+.phone .box { border-width: 5px; }
+.phone button { font-size: 18px; }
+.phone .big { font-size: 30px; }
+.phone input { border-color: #7a4318; background: #fffaf0; box-shadow: inset 0 4px 8px rgba(80,40,0,.25), 0 0 0 3px #3d1f0a; }
+.phone .top span { background: #3d1f0a; color: #fff1c9; border: 2px solid #c98a3d; border-radius: 30px; padding: 4px 16px; }
+.phone .hint { color: #fff; text-align: center; font-size: 14px; text-shadow: 0 1px 3px #052b4a; }
+.phone .word { text-shadow: 0 3px 0 rgba(90,40,0,.2); animation: enter .3s cubic-bezier(.2, 1.6, .4, 1); }
+.phone #blueBox { background: linear-gradient(#eaf2ff, #a9c6ff); border: 5px solid #2753c9; box-shadow: 0 0 22px #8fc4ff; }
+.phone #targets button { border-bottom: 9px solid var(--c); box-shadow: 0 4px 8px rgba(0,0,0,.3); }
+.phone #targets button.on { background: linear-gradient(#ffe978, #ffbf1f); }
+#myship { width: 220px; animation: bob 3s ease-in-out infinite; }
+#join { text-align: center; }
+#join h1 { font-size: 40px; color: #ffd000; }
+#join img { width: 210px; max-width: 70%; animation: bob 3s ease-in-out infinite; }
+
+.phone #game { display: flex; flex-direction: column; gap: 10px; }
+.phone #game .box { padding: 6px; }
+.phone #game .word { font-size: 38px; }
+.phone #blue { font-size: 30px; }
+#purse { align-self: center; background: #3d1f0a; color: #ffd84a; border-radius: 30px; padding: 4px 16px; font-size: 14px; }
+#powers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.phone #powers button { padding: 8px 2px; font-size: 14px; line-height: 1.2; background: linear-gradient(#fff0a8, #f5b82e); }
+#powers small { display: block; font-size: 12px; }
+.phone #powers button:disabled { filter: grayscale(1); opacity: .55; }
+.phone #powers button.armed { filter: none; opacity: 1; outline: 4px solid #e0283a; }
+#ranking { gap: 1.2vh; }
+#ranking table { font-size: min(1.2em, 2vh); }
+#ranking .box { padding: .5em 1em; }
+#ranking .big { font-size: min(1.8em, 4.5vh); }

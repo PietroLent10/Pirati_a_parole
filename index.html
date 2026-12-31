@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="tv">
+  <canvas id="scene"></canvas>
   <section class="screen" id="lobby">
     <h1>Pirati a Parole</h1>
     <div class="lobby-row">
@@ -52,5 +53,10 @@
   <script src="lib/qrcode.js"></script>
   <script src="words.js"></script>
   <script src="tv.js"></script>
+  <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+  <script type="module">
+    // ?2d sull'indirizzo forza la grafica leggera
+    if (!location.search.includes('2d')) import('./mare3d.js').catch((e) => console.warn('3D non disponibile', e));
+  </script>
 </body>
 </html>

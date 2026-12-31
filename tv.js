@@ -9,6 +9,8 @@ const SHIPS = [['rosso', '#e0283a'], ['nero', '#2b2d38'], ['verde', '#23994a'], 
   ['giallo', '#c99a00'], ['bianco', '#8b90a5'], ['azzurro', '#1797c4'], ['lime', '#6d9c0f'],
   ['bordeaux', '#8e1238'], ['notte', '#2a2f8f'], ['marrone', '#8a5a33']];
 const SHIELD_MS = 4000, BLUE_MS = 6000, GONE_MS = 9000;
+const WORDS_PER_COIN = 4, REPAIR = 25;
+const POWERS = { doppio: 2, scudo: 1, ripara: 2 }; // costo in dobloni
 
 const players = new Map(); // id -> giocatore
 let phase = 'lobby', totalRounds = 3, round = 0;
@@ -54,6 +56,7 @@ function onMessage(conn, msg) {
   if (p.conn !== conn) return;
   p.seen = Date.now();
   if (msg.t === 'target') p.target = msg.id;
+  if (msg.t === 'power') usePower(p, msg.id);
   if (msg.t === 'word') typed(p, String(msg.text).trim().toLowerCase());
 }
 
@@ -113,7 +116,7 @@ function startRound() {
   show('battle');
   for (const p of players.values()) {
     if (!p.playing) continue;
-    Object.assign(p, { hp: 100, red: pick(ROSSE), blue: null, lastBlue: null, shieldUntil: 0, target: null, nextBlue: 0 });
+    Object.assign(p, { hp: 100, red: pick(ROSSE), blue: null, lastBlue: null, coins: 0, streak: 0, double: false, shieldUntil: 0, target: null, nextBlue: 0 });
   }
   buildSea();
   $('round').textContent = `Round ${round} di ${totalRounds}`;
@@ -138,7 +141,7 @@ function buildSea() {
   const per = Math.ceil(list.length / n);
   const rows = Array.from({ length: n }, (_, r) => list.slice(r * per, (r + 1) * per));
   const size = [[26, 62], [list.length <= 4 ? 26 : list.length <= 8 ? 22 : 18, 39], [17, 26]][n - 1];
-  const tops = [['56%'], ['32%', '76%'], ['24%', '54%', '84%']][n - 1];
+  const tops = [['56%'], ['32%', '76%'], ['25%', '54.5%', '84%']][n - 1];
   $('sea').replaceChildren();
   rows.forEach((row, r) => row.forEach((p, i) => {
     const s = el('div', 'ship' + (i >= row.length / 2 ? ' flip' : ''));
@@ -161,18 +164,45 @@ function buildSea() {
     p.node = s;
     $('sea').append(s);
   }));
+  sync3d();
+}
+
+function sync3d() {
+  if (!window.Mare) return;
+  Mare.set([...players.values()].filter((p) => p.playing && p.node).map((p) => ({
+    node: p.node, hull: p.node.querySelector('.hull'), color: SHIPS[p.ship][0], flip: p.node.classList.contains('flip'),
+  })));
+}
+addEventListener('mare-pronto', () => { if (phase === 'battle') { sync3d(); refresh(); } });
+
+// un doblone ogni tot parole giuste
+function reward(p) {
+  p.words++;
+  if (++p.streak >= WORDS_PER_COIN) { p.streak = 0; p.coins++; pop(p, '+1 DOBLONE'); }
+}
+
+function usePower(p, id) {
+  if (phase !== 'battle' || countdown || !p.playing || p.hp <= 0) return;
+  if (!Object.prototype.hasOwnProperty.call(POWERS, id) || p.coins < POWERS[id]) return;
+  if (id === 'doppio' && p.double) return;
+  if (id === 'ripara' && p.hp >= 100) return;
+  p.coins -= POWERS[id];
+  if (id === 'doppio') { p.double = true; pop(p, 'COLPO DOPPIO!'); }
+  if (id === 'scudo') { p.shieldUntil = Date.now() + SHIELD_MS; pop(p, 'SCUDO!'); }
+  if (id === 'ripara') { p.hp = Math.min(100, p.hp + REPAIR); pop(p, '+' + REPAIR + ' VITA'); }
+  refresh();
 }
 
 function typed(p, text) {
   if (phase !== 'battle' || countdown || !p.playing || p.hp <= 0) return;
   if (p.blue && text === p.blue) {
-    p.words++;
+    reward(p);
     p.blue = null;
     p.shieldUntil = Date.now() + SHIELD_MS;
     p.nextBlue = Date.now() + SHIELD_MS + 4000 + Math.random() * 5000;
     pop(p, 'SCUDO!');
   } else if (text === p.red) {
-    p.words++;
+    reward(p);
     attack(p);
     p.red = pick(ROSSE, p.red);
   } else if (text !== p.lastBlue) {
@@ -186,11 +216,12 @@ function attack(from) {
   const enemies = alive().filter((q) => q !== from);
   if (!enemies.length) return;
   const to = enemies.find((q) => q.id === from.target) || enemies[Math.floor(Math.random() * enemies.length)];
-  const power = 4 + from.red.length; // parole lunghe = più danno
+  const power = (4 + from.red.length) * (from.double ? 2 : 1); // parole lunghe = più danno
+  from.double = false;
   const r = round;
   fly(from, to, () => {
     if (r !== round || phase !== 'battle' || countdown || to.hp <= 0 || !players.has(to.id)) return;
-    if (Date.now() < to.shieldUntil) return pop(to, 'PARATO!');
+    if (Date.now() < to.shieldUntil) { if (window.Mare) Mare.hit(to.node, true); return pop(to, 'PARATO!'); }
     const dealt = Math.min(power, to.hp);
     to.hp -= dealt;
     from.damage += dealt;
@@ -198,6 +229,7 @@ function attack(from) {
     to.node.classList.remove('hit');
     void to.node.offsetWidth;
     to.node.classList.add('hit');
+    if (window.Mare) Mare.hit(to.node);
     if (to.hp <= 0) { from.kos++; pop(to, 'AFFONDATO!'); }
     refresh();
     checkRoundEnd();
@@ -207,6 +239,7 @@ function attack(from) {
 const center = (p) => { const r = p.node.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * 0.6]; };
 
 function fly(from, to, done) {
+  if (window.Mare) { Mare.fire(from.node, to.node, 700); return setTimeout(done, 700); }
   const [x0, y0] = center(from), [x1, y1] = center(to);
   const ball = el('div', 'ball');
   $('sea').append(ball);
@@ -284,6 +317,10 @@ function refresh() {
       blue: p.blue,
       shield: now < p.shieldUntil,
       target: p.target,
+      coins: p.coins,
+      next: WORDS_PER_COIN - p.streak,
+      double: p.double,
+      powers: POWERS,
       enemies: foes.filter((q) => q !== p).map((q) => ({ id: q.id, name: q.name, color: SHIPS[q.ship][1] })),
     });
   }
