@@ -1,5 +1,9 @@
 // La TV è l'arbitro: assegna le parole, calcola danni e scudi, tiene il punteggio.
 const $ = (id) => document.getElementById(id);
+// browser di TV o telefoni più vecchi
+if (!Element.prototype.replaceChildren) {
+  Element.prototype.replaceChildren = function (...nodes) { this.textContent = ''; this.append(...nodes); };
+}
 const SHIPS = [['rosso', '#e0283a'], ['nero', '#2b2d38'], ['verde', '#23994a'], ['viola', '#8a45e0'],
   ['blu', '#1f74e0'], ['arancio', '#f07c10'], ['rosa', '#e8449a'], ['turchese', '#0fa596']];
 const SHIELD_MS = 4000, BLUE_MS = 6000, GONE_MS = 9000;

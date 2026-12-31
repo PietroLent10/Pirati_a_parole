@@ -1,4 +1,8 @@
 const $ = (id) => document.getElementById(id);
+// browser di TV o telefoni più vecchi
+if (!Element.prototype.replaceChildren) {
+  Element.prototype.replaceChildren = function (...nodes) { this.textContent = ''; this.append(...nodes); };
+}
 const room = (new URLSearchParams(location.search).get('stanza') || '').toUpperCase();
 
 const store = {
