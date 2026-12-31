@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pirati a Parole</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="tv">
+  <canvas id="scene"></canvas>
+  <section class="screen" id="lobby">
+    <a id="menu" class="box" href="index.html">◀ Giochi</a>
+    <h1>Pirati a Parole</h1>
+    <div class="lobby-row">
+      <div class="box qr">
+        <div id="qr">Preparo il molo...</div>
+        <div>Inquadra e sali a bordo!</div>
+        <small id="url"></small>
+      </div>
+      <div class="box crew">
+        <div id="count">Ciurma a bordo: 0 su 15</div>
+        <div id="players"></div>
+        <div class="controls">
+          <div class="rounds">
+            <button id="less" aria-label="Meno round">◀</button>
+            <span id="rounds">3 round</span>
+            <button id="more" aria-label="Più round">▶</button>
+          </div>
+          <button class="big" id="play" aria-disabled="true">GIOCA</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="battle" hidden>
+    <div class="waves"></div>
+    <div class="box" id="round"></div>
+    <div id="sea"></div>
+    <div class="box" id="banner" hidden></div>
+  </section>
+
+  <section class="screen" id="ranking" hidden>
+    <h1 style="font-size:4em">Classifica finale</h1>
+    <div class="box" style="width:100%">
+      <table>
+        <thead><tr><th>Pirata</th><th>Round vinti</th><th>Parole</th><th>Danni</th><th>KO</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <button class="big" id="again">RIGIOCA</button>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="lib/qrcode.js"></script>
+  <script src="words.js"></script>
+  <script src="tv.js"></script>
+  <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+  <script type="module">
+    // ?2d sull'indirizzo forza la grafica leggera
+    if (!location.search.includes('2d')) import('./mare3d.js').catch((e) => console.warn('3D non disponibile', e));
+  </script>
+</body>
+</html>

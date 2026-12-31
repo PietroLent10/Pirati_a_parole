@@ -3,60 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pirati a Parole</title>
-  <link rel="stylesheet" href="style.css">
+  <title>A cosa giochiamo?</title>
+  <link rel="stylesheet" href="tabu/style.css">
 </head>
-<body class="tv">
-  <canvas id="scene"></canvas>
-  <section class="screen" id="lobby">
-    <h1>Pirati a Parole</h1>
-    <div class="lobby-row">
-      <div class="box qr">
-        <div id="qr">Preparo il molo...</div>
-        <div>Inquadra e sali a bordo!</div>
-        <small id="url"></small>
-      </div>
-      <div class="box crew">
-        <div id="count">Ciurma a bordo: 0 su 15</div>
-        <div id="players"></div>
-        <div class="controls">
-          <div class="rounds">
-            <button id="less" aria-label="Meno round">◀</button>
-            <span id="rounds">3 round</span>
-            <button id="more" aria-label="Più round">▶</button>
-          </div>
-          <button class="big" id="play" aria-disabled="true">GIOCA</button>
-        </div>
-      </div>
+<body class="tv menu">
+  <main class="screen">
+    <h1>A cosa giochiamo?</h1>
+    <div class="games">
+      <a class="box game" href="pirati.html">
+        <img src="img/rosso.webp" alt="">
+        <b>Pirati a Parole</b><span>2–15 giocatori</span>
+      </a>
+      <a class="box game" href="tabu/index.html">
+        <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M8 14h68a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H38L20 78V62H8a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#ffd000" stroke="#14233b" stroke-width="4" stroke-linejoin="round"/><path d="M18 40h48" stroke="#14233b" stroke-width="5" stroke-linecap="round"/><path d="M24 34v12M33 34v12M42 34v12M51 34v12M60 34v12" stroke="#14233b" stroke-width="3" stroke-linecap="round"/></svg>
+        <b>Tabù</b><span>4–16 · a squadre</span>
+      </a>
     </div>
-  </section>
-
-  <section class="screen" id="battle" hidden>
-    <div class="waves"></div>
-    <div class="box" id="round"></div>
-    <div id="sea"></div>
-    <div class="box" id="banner" hidden></div>
-  </section>
-
-  <section class="screen" id="ranking" hidden>
-    <h1 style="font-size:4em">Classifica finale</h1>
-    <div class="box" style="width:100%">
-      <table>
-        <thead><tr><th>Pirata</th><th>Round vinti</th><th>Parole</th><th>Danni</th><th>KO</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-    <button class="big" id="again">RIGIOCA</button>
-  </section>
-
-  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="lib/qrcode.js"></script>
-  <script src="words.js"></script>
-  <script src="tv.js"></script>
-  <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
-  <script type="module">
-    // ?2d sull'indirizzo forza la grafica leggera
-    if (!location.search.includes('2d')) import('./mare3d.js').catch((e) => console.warn('3D non disponibile', e));
+    <p class="help">◀ ▶ per scegliere · OK per entrare</p>
+  </main>
+  <script src="nav.js"></script>
+  <script>
+    // conserva ?2d passando al gioco
+    for (const a of document.querySelectorAll('.game')) a.href += location.search;
+    document.querySelector('.game').focus();
   </script>
 </body>
 </html>
