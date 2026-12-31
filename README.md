@@ -1,3 +1,24 @@
 # Pirati a Parole
 
-Party game su TV e telefoni.
+Party game da 2 a 8 giocatori: la TV mostra il mare, i telefoni fanno da controller.
+
+## Metterlo online (GitHub Pages)
+
+1. Il repo deve essere **pubblico** (con il piano gratuito).
+2. Settings → Pages → *Deploy from a branch* → `main`, cartella `/ (root)` → Save.
+3. Dopo un paio di minuti il gioco è su `https://<utente>.github.io/<repo>/`.
+
+## Giocare
+
+1. Apri il link sulla TV.
+2. Ognuno inquadra il QR e scrive il nome.
+3. Scegli i round (1-5) con ◀ ▶ e premi **GIOCA** con OK.
+
+Parola **rossa**: spari alla nave scelta (parole lunghe = più danno).
+Parola **blu**: scudo per 4 secondi. Vince il round l'ultima nave a galla.
+
+## Note
+
+- Serve internet: TV e telefoni si collegano tra loro con PeerJS (WebRTC), usando il suo server pubblico gratuito per trovarsi.
+- Le reti "ospiti" possono bloccare il collegamento tra dispositivi.
+- Le navi in `img/` sono originali, generate dal modello 3D in `tools/nave3d.js`.
