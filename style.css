@@ -53,7 +53,7 @@ body.tv { font-size: 1.6vw; overflow: hidden; }
 .pop { position: absolute; transform: translate(-50%, -50%); z-index: 9; font-family: "Luckiest Guy", cursive; font-size: 3em; color: #ffd000; -webkit-text-stroke: .1em #14233b; paint-order: stroke fill; animation: pop .9s forwards; white-space: nowrap; }
 @keyframes pop { from { scale: .4; } 30% { scale: 1.2; } to { opacity: 0; translate: 0 -60%; } }
 #banner { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); z-index: 10; font-size: 2em; white-space: nowrap; }
-table { border-collapse: collapse; width: 100%; font-size: min(1.3em, 3vh); }
+table { border-collapse: collapse; width: 100%; font-size: min(1.3em, 2.3vh); }
 td, th { padding: .25em .8em; border-bottom: .12em solid #14233b; text-align: left; }
 tr:first-child td { background: #ffd45c; }
 
@@ -78,3 +78,5 @@ body.phone { font-size: 17px; }
 #players { grid-template-columns: repeat(4, minmax(0, 1fr)); min-height: 0; }
 .crew { min-height: 0; }
 .pirate img { max-height: 16vh; }
+#players.many { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5em; }
+#players.many img { max-height: 10vh; }
