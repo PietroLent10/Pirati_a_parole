@@ -5,7 +5,9 @@ if (!Element.prototype.replaceChildren) {
   Element.prototype.replaceChildren = function (...nodes) { this.textContent = ''; this.append(...nodes); };
 }
 const SHIPS = [['rosso', '#e0283a'], ['nero', '#2b2d38'], ['verde', '#23994a'], ['viola', '#8a45e0'],
-  ['blu', '#1f74e0'], ['arancio', '#f07c10'], ['rosa', '#e8449a'], ['turchese', '#0fa596']];
+  ['blu', '#1f74e0'], ['arancio', '#f07c10'], ['rosa', '#e8449a'], ['turchese', '#0fa596'],
+  ['giallo', '#c99a00'], ['bianco', '#8b90a5'], ['azzurro', '#1797c4'], ['lime', '#6d9c0f'],
+  ['bordeaux', '#8e1238'], ['notte', '#2a2f8f'], ['marrone', '#8a5a33']];
 const SHIELD_MS = 4000, BLUE_MS = 6000, GONE_MS = 9000;
 
 const players = new Map(); // id -> giocatore
@@ -73,6 +75,7 @@ function join(conn, msg) {
 
 /* ---------- lobby ---------- */
 function renderLobby() {
+  $('players').classList.toggle('many', players.size > 8);
   $('players').replaceChildren(...[...players.values()].map((p) => {
     const card = el('div', 'pirate');
     card.style.setProperty('--c', SHIPS[p.ship][1]);
@@ -82,7 +85,7 @@ function renderLobby() {
     card.append(img, el('b', '', p.name));
     return card;
   }));
-  $('count').textContent = `Ciurma a bordo: ${players.size} su 8` + (players.size < 2 ? ' (ne servono almeno 2)' : '');
+  $('count').textContent = `Ciurma a bordo: ${players.size} su ${SHIPS.length}` + (players.size < 2 ? ' (ne servono almeno 2)' : '');
   $('play').setAttribute('aria-disabled', players.size < 2);
   $('rounds').textContent = totalRounds + ' round';
 }
@@ -131,15 +134,17 @@ function startRound() {
 
 function buildSea() {
   const list = [...players.values()].filter((p) => p.playing);
-  const top = list.length <= 3 ? list.length : Math.ceil(list.length / 2);
-  const rows = list.length <= 3 ? [list] : [list.slice(0, top), list.slice(top)];
-  const size = Math.min(list.length <= 4 ? 26 : 22, 90 / top); // larghezza in vw
+  const n = list.length <= 3 ? 1 : list.length <= 10 ? 2 : 3; // file di navi
+  const per = Math.ceil(list.length / n);
+  const rows = Array.from({ length: n }, (_, r) => list.slice(r * per, (r + 1) * per));
+  const size = [[26, 62], [list.length <= 4 ? 26 : list.length <= 8 ? 22 : 18, 39], [17, 26]][n - 1];
+  const tops = [['56%'], ['32%', '76%'], ['24%', '54%', '84%']][n - 1];
   $('sea').replaceChildren();
   rows.forEach((row, r) => row.forEach((p, i) => {
     const s = el('div', 'ship' + (i >= row.length / 2 ? ' flip' : ''));
-    s.style.width = `min(${size}vw, ${rows.length > 1 ? 39 : 62}vh)`;
+    s.style.width = `min(${size[0]}vw, ${size[1]}vh)`;
     s.style.left = ((i + 0.5) / row.length) * 100 + '%';
-    s.style.top = rows.length > 1 ? (r ? '76%' : '32%') : '56%';
+    s.style.top = tops[r];
     s.style.setProperty('--c', SHIPS[p.ship][1]);
     const tag = el('div', 'tag', p.name);
     const hp = el('div', 'hp');

@@ -38,7 +38,7 @@ function connect() {
 function send(msg) { if (conn && conn.open) conn.send(msg); }
 
 function onData(msg) {
-  if (msg.t === 'full') { stopped = true; return info('La ciurma è al completo (8 pirati).'); }
+  if (msg.t === 'full') { stopped = true; return info('La ciurma è al completo (15 pirati).'); }
   if (msg.t === 'rejoin') return send({ t: 'join', id: myId, name });
   if (msg.t === 'miss') {
     $('text').classList.add('wrong');

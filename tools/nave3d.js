@@ -35,19 +35,20 @@ const steps = new THREE.DataTexture(new Uint8Array([120, 120, 120, 255, 200, 200
 steps.needsUpdate = true;
 const mat = ({ roughness, metalness, ...o }) => new THREE.MeshToonMaterial({ gradientMap: steps, side: THREE.DoubleSide, ...o });
 
+let ink = '#f6eedb';
 function drawSkull(g, x, y, s) {
   g.save(); g.translate(x, y); g.scale(s, s);
-  g.strokeStyle = g.fillStyle = '#f6eedb'; g.lineCap = 'round'; g.lineWidth = 17;
+  g.strokeStyle = g.fillStyle = ink; g.lineCap = 'round'; g.lineWidth = 17;
   for (const d of [1, -1]) {
     g.beginPath(); g.moveTo(-78 * d, 12); g.lineTo(78 * d, 100); g.stroke();
     for (const [px, py] of [[-78 * d, 12], [78 * d, 100]]) for (const [ox, oy] of [[-7 * d, 8], [7 * d, -9]]) { g.beginPath(); g.arc(px + ox, py + oy, 11, 0, 7); g.fill(); }
   }
   g.beginPath(); g.ellipse(0, -22, 62, 57, 0, 0, 7); g.fill();
   g.beginPath(); g.roundRect(-34, 14, 68, 42, 12); g.fill();
-  g.fillStyle = '#1b1210';
+  g.fillStyle = ink === '#f6eedb' ? '#1b1210' : '#f6eedb';
   for (const d of [-1, 1]) { g.beginPath(); g.ellipse(25 * d, -15, 18, 20, d * 0.25, 0, 7); g.fill(); }
   g.beginPath(); g.moveTo(0, 6); g.lineTo(-10, 25); g.lineTo(10, 25); g.fill();
-  g.lineWidth = 5; g.strokeStyle = '#1b1210';
+  g.lineWidth = 5; g.strokeStyle = g.fillStyle;
   for (const t of [-17, 0, 17]) { g.beginPath(); g.moveTo(t, 37); g.lineTo(t, 56); g.stroke(); }
   g.restore();
 }
@@ -72,6 +73,7 @@ function sailTex(color, skull) {
 
 export function buildShip(color) {
   seed = 7;
+  ink = ['#f2f3f8', '#ffd21f', '#a6e22e', '#5fd8ff'].includes(color) ? '#222433' : '#f6eedb';
   const ship = new THREE.Group();
   const add = (geo, m, p, r) => { const o = new THREE.Mesh(geo, m); if (p) o.position.copy(p); if (r) o.rotation.set(...r); o.castShadow = o.receiveShadow = true; ship.add(o); return o; };
   const wood = mat({ map: planks('#c9712c') });

@@ -1,6 +1,6 @@
 # Pirati a Parole
 
-Party game da 2 a 8 giocatori: la TV mostra il mare, i telefoni fanno da controller.
+Party game da 2 a 15 giocatori: la TV mostra il mare, i telefoni fanno da controller.
 
 ## Metterlo online (GitHub Pages)
 
