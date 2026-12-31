@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabù - Telefono</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="phone">
+  <main>
+    <form id="join">
+      <h1>Tabù</h1>
+      <div class="box">
+        <h2>Sali sul palco</h2>
+        <p><input id="name" maxlength="12" placeholder="Il tuo nome" aria-label="Il tuo nome" autocomplete="off" required></p>
+        <button class="big">ENTRA</button>
+      </div>
+      <p class="note">La squadra viene assegnata a caso: si può cambiare dalla TV.</p>
+    </form>
+
+    <div class="pill team-pill" id="team" hidden></div>
+    <div class="box" id="info" hidden></div>
+
+    <div id="cardArea" hidden>
+      <div class="head"><span class="pill" id="roleName"></span><span class="pill" id="clock"></span></div>
+      <p class="note" id="roleHint"></p>
+      <div class="box" id="card">
+        <div class="word" id="word"></div>
+        <ul class="banned" id="banned"></ul>
+      </div>
+    </div>
+    <button id="ok" hidden>✔ INDOVINATA +1</button>
+    <button id="skip" hidden>SALTA ▶▶</button>
+    <button id="tabu" hidden>TABÙ!</button>
+    <p class="note" id="score"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="phone.js"></script>
+</body>
+</html>

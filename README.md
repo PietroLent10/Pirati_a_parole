@@ -10,7 +10,7 @@ Party game da 2 a 15 giocatori: la TV mostra il mare, i telefoni fanno da contro
 
 ## Giocare
 
-1. Apri il link sulla TV.
+1. Apri il link sulla TV e scegli il gioco.
 2. Ognuno inquadra il QR e scrive il nome.
 3. Scegli i round (1-5) con ◀ ▶ e premi **GIOCA** con OK.
 
@@ -25,3 +25,8 @@ Toccando di nuovo il bersaglio scelto, il colpo torna casuale.
 - Serve internet: TV e telefoni si collegano tra loro con PeerJS (WebRTC), usando il suo server pubblico gratuito per trovarsi.
 - Le reti "ospiti" possono bloccare il collegamento tra dispositivi.
 - Le navi in `img/` sono originali, generate dal modello 3D in `nave3d.js`.
+
+## Tabù
+
+A squadre, 4-16 giocatori. Chi spiega fa indovinare a voce, un avversario controlla le parole vietate.
+Indovinata +1, Tabù! -1 (costante `PENALITA_TABU` in `tabu/tv.js`). Turni da 90 secondi, 1-3 round, tre livelli di carte (`tabu/carte.js`).

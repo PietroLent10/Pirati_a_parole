@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabù</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="tv">
+  <section class="screen" id="lobby">
+    <h1>Tabù</h1>
+    <div class="row">
+      <div class="box team red" id="teamRed"></div>
+      <div class="box qr"><div id="qr">Preparo il palco...</div><div>Inquadra ed entra!</div><small id="url"></small></div>
+      <div class="box team blue" id="teamBlue"></div>
+    </div>
+    <div class="settings">
+      <div>Round <button id="rMinus" aria-label="Meno round">◀</button> <span class="val" id="rounds"></span> <button id="rPlus" aria-label="Più round">▶</button></div>
+      <div>Parole <button id="lMinus" aria-label="Parole più facili">◀</button> <span class="val" id="level"></span> <button id="lPlus" aria-label="Parole più difficili">▶</button></div>
+    </div>
+    <div class="settings">
+      <a class="btn" id="menu" href="../index.html">◀ Giochi</a>
+      <button id="shuffle">Mescola squadre</button>
+      <button class="big" id="play">GIOCA!</button>
+    </div>
+    <div class="help">Per spostare un giocatore: selezionalo e premi OK</div>
+  </section>
+
+  <section class="screen" id="turn" hidden>
+    <div class="pill" id="turnTitle"></div>
+    <div class="scores">
+      <div class="box score red">Squadra Rossa<b id="sRed"></b></div>
+      <div class="ring" id="ring"><span id="clock"></span></div>
+      <div class="box score blue">Squadra Blu<b id="sBlue"></b></div>
+    </div>
+    <div class="scores">
+      <div class="box who" id="speaker"></div>
+      <div class="box who" id="checker"></div>
+    </div>
+    <div class="pill" id="hint"></div>
+    <svg id="mascot" viewBox="0 0 84 84" aria-hidden="true"><path d="M8 14h68a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H38L20 78V62H8a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#ffd000" stroke="#14233b" stroke-width="4" stroke-linejoin="round"/><path d="M18 40h48" stroke="#14233b" stroke-width="5" stroke-linecap="round"/><path d="M24 34v12M33 34v12M42 34v12M51 34v12M60 34v12" stroke="#14233b" stroke-width="3" stroke-linecap="round"/></svg>
+    <div id="flash"></div>
+  </section>
+
+  <section class="screen" id="summary" hidden>
+    <h1>Tempo scaduto!</h1>
+    <div class="box who" id="sumWho"></div>
+    <div class="stats">
+      <div class="box"><b id="nOk"></b>indovinate</div>
+      <div class="box"><b id="nSkip"></b>saltate</div>
+      <div class="box"><b id="nTabu"></b>tabù</div>
+    </div>
+    <div class="pill" id="sumPoints"></div>
+    <div class="box" id="sumNext"></div>
+    <button class="big" id="next">AVANTI ▶</button>
+  </section>
+
+  <section class="screen" id="final" hidden>
+    <h1 id="winner"></h1>
+    <div class="scores">
+      <div class="box score red">Squadra Rossa<b id="fRed"></b></div>
+      <div class="box score blue">Squadra Blu<b id="fBlue"></b></div>
+    </div>
+    <div class="box who" id="best"></div>
+    <div class="settings">
+      <button class="big" id="again">RIGIOCA</button>
+      <a class="btn" href="../index.html">CAMBIA GIOCO</a>
+    </div>
+    <div id="confetti" aria-hidden="true"></div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="../lib/qrcode.js"></script>
+  <script src="../nav.js"></script>
+  <script src="carte.js"></script>
+  <script src="tv.js"></script>
+</body>
+</html>
