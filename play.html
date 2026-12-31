@@ -9,6 +9,8 @@
 <body class="phone">
   <main>
     <form class="box" id="join">
+      <h1>Pirati a Parole</h1>
+      <img src="img/rosso.webp" alt="">
       <h2>Sali a bordo</h2>
       <p><input id="name" maxlength="12" placeholder="Il tuo nome" aria-label="Il tuo nome" autocomplete="off" required></p>
       <p style="text-align:center"><button class="big">ENTRA</button></p>
@@ -20,12 +22,18 @@
     <div id="game" hidden>
       <div class="top"><span id="me"></span><span id="hp"></span></div>
       <div class="box card"><div>Attacca</div><div class="word" id="red"></div></div>
+      <div class="box card" id="blueBox"><div>Scudo! Fai presto</div><div class="word" id="blue"></div></div>
       <form id="typing">
         <input id="text" aria-label="Scrivi la parola" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
       </form>
-      <div>Chi vuoi colpire?</div>
+      <div id="purse"></div>
+      <div id="powers">
+        <button type="button" data-power="doppio"><b>Doppio colpo</b><small></small></button>
+        <button type="button" data-power="scudo"><b>Scudo</b><small></small></button>
+        <button type="button" data-power="ripara"><b>Ripara 25%</b><small></small></button>
+      </div>
+      <div class="hint">Tocca un bersaglio, ritocca per tirare a caso</div>
       <div id="targets"></div>
-      <div class="box card" id="blueBox" hidden><div>Scudo! Fai presto</div><div class="word" id="blue"></div></div>
     </div>
   </main>
 

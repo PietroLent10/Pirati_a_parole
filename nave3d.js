@@ -9,7 +9,11 @@ function canvasTex(w, h, draw) {
 }
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
+const woods = {};
 function planks(base, rows = 14) {
+  return woods[base] || (woods[base] = drawPlanks(base, rows));
+}
+function drawPlanks(base, rows) {
   rows = Math.max(4, Math.round(rows / 2));
   return canvasTex(1024, 512, (g, w, h) => {
     g.fillStyle = base; g.fillRect(0, 0, w, h);
