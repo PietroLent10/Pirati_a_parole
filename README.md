@@ -30,3 +30,5 @@ Toccando di nuovo il bersaglio scelto, il colpo torna casuale.
 
 A squadre, 4-16 giocatori. Chi spiega fa indovinare a voce, un avversario controlla le parole vietate.
 Indovinata +1, Tabù! -1 (costante `PENALITA_TABU` in `tabu/tv.js`). Turni da 90 secondi, 1-3 round, tre livelli di carte (`tabu/carte.js`).
+
+La lobby di Pirati ha una musica di sottofondo (`musica.js`): parte al primo tasto o clic e si spegne col pulsante in alto a destra.

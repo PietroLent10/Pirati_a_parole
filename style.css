@@ -144,3 +144,5 @@ body.phone { min-height: 100%; background: linear-gradient(#2f97e8 0, #bfe9ff 19
 #ranking .big { font-size: min(1.8em, 4.5vh); }
 #menu { position: absolute; top: 1.5vh; left: 1.5vw; padding: .3em .8em; color: inherit; text-decoration: none; font-size: .8em; z-index: 3; }
 #menu:focus { outline: .25em solid #ffe14d; }
+#music { position: absolute; top: 1.5vh; right: 1.5vw; padding: .3em .8em; font: inherit; font-size: .8em; color: inherit; cursor: pointer; z-index: 3; }
+#music:focus { outline: .25em solid #ffe14d; }

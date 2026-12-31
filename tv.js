@@ -350,7 +350,7 @@ $('again').onclick = backToLobby;
 $('menu').href = 'index.html' + location.search;
 addEventListener('keydown', (e) => {
   if (e.repeat && e.key === 'Enter') return e.preventDefault();
-  if (phase === 'lobby' && e.key === 'ArrowUp') { e.preventDefault(); return $('menu').focus(); }
+  if (phase === 'lobby' && e.key === 'ArrowUp') { e.preventDefault(); return (document.activeElement === $('menu') ? $('music') : $('menu')).focus(); }
   if (phase === 'lobby' && e.key === 'ArrowDown') { e.preventDefault(); return $('play').focus(); }
   if (phase === 'lobby' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
     e.preventDefault();
