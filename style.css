@@ -1,0 +1,80 @@
+@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@700;900&display=swap");
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: linear-gradient(#3aa3ee, #c4ecff); color: #14233b; font-family: Nunito, sans-serif; font-weight: 900; }
+[hidden] { display: none !important; }
+h1, h2 { font-family: "Luckiest Guy", cursive; font-weight: 400; margin: 0; text-align: center; letter-spacing: 1px; }
+h1 { color: #ffd000; -webkit-text-stroke: 0.08em #14233b; paint-order: stroke fill; }
+.box { background: #fff4d6; border: 0.35em solid #14233b; border-radius: 1.2em; padding: 1em; box-shadow: 0 0.5em 0 rgba(20, 35, 59, .25); }
+button { font: inherit; color: inherit; border: 0.2em solid #14233b; border-radius: 0.7em; background: #fff; padding: 0.5em 1em; cursor: pointer; }
+.big { font-family: "Luckiest Guy", cursive; font-weight: 400; background: #ff6b4a; font-size: 1.8em; padding: 0.35em 1.8em; }
+.big:focus { outline: 0.2em solid #ffd000; transform: scale(1.06); }
+.big[aria-disabled="true"] { background: #c9c9c9; }
+
+/* ---------- TV ---------- */
+body.tv { font-size: 1.6vw; overflow: hidden; }
+.screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 2vh 3vw; gap: 2vh; }
+#lobby h1 { font-size: 5.2em; }
+.lobby-row { display: flex; gap: 2vw; width: 100%; flex: 1; min-height: 0; }
+.qr { width: 24vw; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .6em; background: #fff; }
+.qr svg { width: 100%; max-height: 45vh; }
+.qr small { font-size: .7em; word-break: break-all; }
+.crew { flex: 1; display: flex; flex-direction: column; gap: .8em; }
+#players { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8em; flex: 1; align-content: start; }
+.pirate { text-align: center; border: .2em solid #14233b; border-radius: .8em; background: #fff; overflow: hidden; }
+.pirate img { width: 100%; max-height: 20vh; object-fit: contain; display: block; }
+.pirate b { display: block; color: #fff; background: var(--c); padding: .2em; }
+.controls { display: flex; justify-content: space-between; align-items: center; }
+.rounds { display: flex; align-items: center; gap: .6em; }
+
+#battle { padding: 0; background: linear-gradient(#3aa3ee 0, #c4ecff 24%, #27c1de 24%, #0b4f85 100%); }
+.waves { position: absolute; inset: 24% 0 0 0; opacity: .35; animation: waves 6s linear infinite; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='90'%3E%3Cpath d='M10 30q20-16 40 0q20 16 40 0' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+@keyframes waves { to { background-position: 160px 0; } }
+#round { position: absolute; top: 2vh; left: 50%; transform: translateX(-50%); padding: .2em 1.2em; font-size: 1.6em; z-index: 5; white-space: nowrap; }
+#sea { position: absolute; inset: 0; }
+.ship { position: absolute; transform: translate(-50%, -50%); text-align: center; transition: opacity 1s; }
+.ship .hull { position: relative; animation: bob 3s ease-in-out infinite; }
+.ship img { width: 100%; display: block; }
+.ship.flip img { transform: scaleX(-1); }
+.tag { position: relative; z-index: 2; margin: 0 auto -4%; width: 70%; background: #fff; border: .2em solid var(--c); border-radius: .7em; padding: .1em .4em .35em; white-space: nowrap; }
+.hp { height: .55em; background: #ddd; border-radius: 1em; overflow: hidden; }
+.hp i { display: block; height: 100%; background: #2e9e3f; transition: width .3s; }
+.foam { position: absolute; left: 14%; right: 10%; bottom: 10%; height: 12%; border-radius: 50%; background: radial-gradient(closest-side, #fff 40%, rgba(255,255,255,0)); }
+.bubble { position: absolute; inset: 4%; border-radius: 50%; border: .3em solid #e6f0ff; background: rgba(90, 140, 255, .3); }
+.ship:not(.shielded) .bubble { display: none; }
+.ship.sunk { opacity: .35; }
+.ship.sunk .hull { animation: none; transform: rotate(18deg) translateY(20%); filter: grayscale(1); }
+.ship.hit .hull { animation: hit .4s; }
+@keyframes bob { 50% { transform: translateY(3%) rotate(1.5deg); } }
+@keyframes hit { 25% { transform: translateX(-6%) rotate(-7deg); } 60% { transform: translateX(5%) rotate(6deg); } }
+.ball { position: absolute; width: 2vw; height: 2vw; margin: -1vw; border-radius: 50%; background: #1b1b22; border: .2vw solid #ff9a2e; z-index: 8; }
+.pop { position: absolute; transform: translate(-50%, -50%); z-index: 9; font-family: "Luckiest Guy", cursive; font-size: 3em; color: #ffd000; -webkit-text-stroke: .1em #14233b; paint-order: stroke fill; animation: pop .9s forwards; white-space: nowrap; }
+@keyframes pop { from { scale: .4; } 30% { scale: 1.2; } to { opacity: 0; translate: 0 -60%; } }
+#banner { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); z-index: 10; font-size: 2em; white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; font-size: min(1.3em, 3vh); }
+td, th { padding: .25em .8em; border-bottom: .12em solid #14233b; text-align: left; }
+tr:first-child td { background: #ffd45c; }
+
+/* ---------- Telefono ---------- */
+body.phone { font-size: 17px; }
+.phone main { max-width: 440px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.phone input { width: 100%; font: inherit; font-size: 28px; padding: 12px; border: 4px solid #14233b; border-radius: 16px; text-align: center; text-transform: uppercase; }
+.phone input.wrong { border-color: #d7263d; background: #ffe3e6; }
+.word { font-family: "Luckiest Guy", cursive; font-size: 44px; text-align: center; letter-spacing: 2px; }
+.card { text-align: center; padding: 10px; }
+#red { color: #c8102e; }
+#blueBox { background: #dbe6ff; border-style: dashed; border-color: #1d3fbf; color: #1d3fbf; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+#targets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#targets button { border-bottom: 8px solid var(--c); }
+#targets button.on { background: #ffd000; outline: 4px solid #c8102e; }
+#myship { width: 120px; display: block; margin: 0 auto; }
+#ranking h1 { font-size: min(4em, 8vh) !important; }
+.tag { overflow: hidden; text-overflow: ellipsis; width: 78%; }
+.pirate { min-width: 0; }
+.pirate b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#players { grid-template-columns: repeat(4, minmax(0, 1fr)); min-height: 0; }
+.crew { min-height: 0; }
+.pirate img { max-height: 16vh; }
